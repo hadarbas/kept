@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kept. Your team's chief of staff, inside WhatsApp.</title>
+<meta name="description" content="Kept is a chief of staff that lives in your team's WhatsApp group. It gets things done, and helps you get yours done.">
+<meta property="og:title" content="Kept. Your team's chief of staff, inside WhatsApp.">
+<meta property="og:description" content="It gets things done, and helps you get yours done. Right in the WhatsApp group your team already uses.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hadarbas.github.io/kept/">
+<meta property="og:image" content="https://hadarbas.github.io/kept/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kept: your team's chief of staff, inside WhatsApp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23141414%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%237CC4FF%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Contact details (WhatsApp number in parts, booking link, email) are set in the script at the bottom of this file. */
+
+:root{
+  --paper:#F7F5F0; --paper-2:#EFECE4; --white:#FFFFFF;
+  --ink:#141414; --ink-2:#2B2A27; --muted:#6B6862; --faint:#6B6862; --line:#E2DFD7;
+  --accent:#7CC4FF; --accent-soft:#E4F2FF; --coral:#FF5A4E; --coral-soft:#FFE6E2;
+  --chat-bg:#F1EEE6; --bubble-me:#DCEEFF;
+  --display:"Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --sans:"Inter", system-ui, -apple-system, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --wrap:1180px; --pad:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font:500 11.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--accent);border:1.5px solid var(--ink);border-radius:2px}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.98}
+h1{font-size:clamp(44px,6vw,80px)}
+h2{font-size:clamp(36px,5.4vw,68px)}
+h3{font-size:21px;letter-spacing:-.02em;line-height:1.15;font-weight:700}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:560px}
+.muted{color:var(--muted)}
+.mark{position:relative;white-space:nowrap;z-index:0}
+.hl{background:linear-gradient(transparent 60%,var(--accent) 60%,var(--accent) 94%,transparent 94%);background-repeat:no-repeat;background-size:100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em;animation:hl .8s cubic-bezier(.2,.8,.2,1) .35s both}
+@keyframes hl{from{background-size:0% 100%}to{background-size:100% 100%}}
+.mark::after{content:"";position:absolute;left:-.06em;right:-.08em;bottom:.04em;height:.42em;background:var(--accent);z-index:-1;transform:skew(-8deg) rotate(-1deg);border-radius:4px;transform-origin:left;animation:swipe .7s cubic-bezier(.2,.8,.2,1) .35s both}
+@keyframes swipe{from{transform:skew(-8deg) rotate(-1deg) scaleX(0)}to{transform:skew(-8deg) rotate(-1deg) scaleX(1)}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 16px/1 var(--sans);text-decoration:none;padding:17px 26px;border-radius:999px;border:2px solid var(--ink);background:var(--accent);color:var(--ink);box-shadow:4px 5px 0 var(--ink);transition:transform .12s ease, box-shadow .12s ease;cursor:pointer}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn .arr{transition:transform .2s ease}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-sm{padding:11px 18px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+.link{font-weight:600;text-decoration:none;border-bottom:2px solid var(--coral);padding-bottom:2px}
+.link:hover{border-bottom-color:var(--ink)}
+.meta{font:400 12.5px/1.6 var(--mono);color:var(--muted);letter-spacing:.01em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.86);backdrop-filter:saturate(1.3) blur(10px);-webkit-backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:800 26px/1 var(--display);letter-spacing:-.05em;text-decoration:none;display:inline-flex;align-items:baseline}
+.logo i{display:inline-block;width:.26em;height:.26em;background:var(--accent);border:2px solid var(--ink);border-radius:50%;margin-left:.06em}
+
+/* hero */
+.hero{padding:64px 0 96px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.22fr .78fr;gap:56px;align-items:center}
+.hero h1{margin:22px 0 26px}
+.hero .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin:34px 0 22px}
+
+/* phone + chat */
+.phone{position:relative;width:min(100%,370px);margin:0 auto;background:var(--ink);border-radius:48px;padding:11px;box-shadow:10px 12px 0 var(--accent),10px 12px 0 2px var(--ink)}
+.screen{background:var(--chat-bg);border-radius:38px;overflow:hidden;height:620px;display:flex;flex-direction:column;
+  background-image:radial-gradient(rgba(20,20,20,.07) 1px,transparent 1px);background-size:16px 16px}
+.chat-head{background:var(--white);padding:30px 18px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--sans);border:1.5px solid var(--ink);flex:none}
+.av-group{background:var(--accent-soft)}
+.av-bot{background:var(--accent)}
+.chat-head b{display:block;font-size:15px;line-height:1.2}
+.chat-head small{font-size:12px;color:var(--muted)}
+.chat-body{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end}
+#heroChat{justify-content:flex-start}
+.day{align-self:center;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--white);border:1px solid var(--line);padding:6px 10px;border-radius:999px;color:var(--muted);margin-bottom:4px}
+.msg{max-width:86%;background:var(--white);border-radius:14px 14px 14px 4px;padding:8px 11px 6px;font-size:14px;line-height:1.42;box-shadow:0 1px 0 rgba(0,0,0,.06);opacity:0;transform:translateY(10px) scale(.98);transform-origin:bottom left}
+.msg.me{align-self:flex-end;background:var(--bubble-me);border-radius:14px 14px 4px 14px;transform-origin:bottom right}
+.msg .who{display:block;font-size:12px;font-weight:700;margin-bottom:2px}
+.msg .who.bot{color:#4E7A00}
+.msg .who.p1{color:#B4412F}
+.msg .who.p2{color:#6046C8}
+.msg time{display:block;text-align:right;font-size:10.5px;color:var(--faint);margin-top:2px}
+.msg .tally,.jr-bubble .tally{display:inline-block;font:500 12px/1 var(--mono);background:var(--accent-soft);border:1px solid #BFE0FF;padding:3px 6px;border-radius:6px;margin:3px 0}
+.msg.show{animation:pop .42s cubic-bezier(.2,.9,.25,1.15) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.typing{align-self:flex-start;background:var(--white);border-radius:14px;padding:10px 12px;display:none;gap:4px}
+.typing.on{display:inline-flex}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--faint);animation:blink 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.caption{font:400 11.5px/1.5 var(--mono);color:var(--faint);text-align:center;margin-top:26px}
+
+/* sections */
+section{padding:120px 0}
+.rule{border-top:1px solid var(--line)}
+.sec-head{max-width:820px;margin-bottom:56px}
+.sec-head h2{margin-top:20px}
+.sec-head p{margin-top:22px}
+
+/* how */
+.how-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:14px}
+.step{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;transition:border-color .2s, box-shadow .2s, transform .2s}
+.step:hover{border-color:var(--ink);box-shadow:4px 5px 0 var(--ink);transform:translate(-2px,-2px)}
+.step .n{font:500 12px/1 var(--mono);color:var(--muted);padding-top:6px}
+.step p{grid-column:2;color:var(--ink-2);font-size:16px}
+.step q{quotes:none;font-style:italic}
+.sticky{position:sticky;top:110px}
+
+.nw{white-space:nowrap}
+@media (max-width:400px){.nw{white-space:normal}}
+.kicker{font:700 clamp(20px,2vw,25px)/1.3 var(--display);letter-spacing:-.02em;margin:-6px 0 18px;color:var(--ink)}
+/* story */
+.story .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+.story h2{margin-top:20px}
+.letter{font-size:clamp(18px,1.7vw,21px);line-height:1.62;color:var(--ink-2)}
+.letter p+p{margin-top:20px}
+.letter strong{color:var(--ink);font-weight:600}
+.sig{display:flex;align-items:center;gap:14px;margin-top:34px}
+.sig .avatar{width:52px;height:52px;font-size:18px;background:var(--accent)}
+.sig b{display:block;font-size:16px}
+.sig small{font-size:13.5px;color:var(--muted)}
+
+/* pilot */
+.pilot{background:var(--accent-soft);border-top:1px solid #CDE7FF;border-bottom:1px solid #CDE7FF}
+.pilot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pcard{background:var(--white);border:2px solid var(--ink);border-radius:18px;padding:24px 22px 26px;box-shadow:4px 5px 0 var(--ink);display:flex;flex-direction:column;gap:12px}
+.pcard .n{font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pcard h3{font-size:22px}
+.pcard p{font-size:15.5px;color:var(--ink-2)}
+
+.pricing{margin-top:28px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:stretch}
+.tier{background:var(--white);border:1px solid #C6E2FF;border-radius:18px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px}
+.tier.main{border:2px solid var(--ink);box-shadow:4px 5px 0 var(--ink)}
+.tier .n{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tier b{font:800 40px/1.05 var(--display);letter-spacing:-.04em;margin-top:8px}
+.tier small{font-size:14px;color:var(--muted)}
+.guarantee{grid-column:1 / -1;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;justify-content:space-between;background:var(--ink);color:var(--paper);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.guarantee b{font:800 22px/1.15 var(--display);letter-spacing:-.02em;color:var(--accent)}
+.guarantee p{font-size:15px;color:#CFCBC1}
+.guarantee .btn{margin-top:6px}
+/* hand-over (toggles) */
+.handover{background:var(--ink);color:var(--paper);padding:120px 0}
+.handover .eyebrow{color:#BDB9AF}.handover .eyebrow::before{border-color:var(--paper)}
+.handover h2{color:var(--paper);margin:20px 0 22px}
+.handover .lede{color:#CFCBC1}
+.handover .you{background:var(--accent);color:var(--ink);padding:0 .14em .04em;border-radius:.14em;display:inline-block;transform:rotate(-2deg)}
+.ho-head{max-width:860px;margin-bottom:44px}
+.ho-grid{display:grid;grid-template-columns:1fr 280px;gap:16px;align-items:start}
+.plate{background:#1B1B19;border:1px solid #34332F;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:6px;position:sticky;top:96px}
+.plate .n{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9A978F}
+.plate b{font:800 84px/1 var(--display);letter-spacing:-.05em;color:var(--coral);transition:color .3s}
+.plate.zero b{color:var(--accent)}
+.plate small{color:#CFCBC1;font-size:15px;margin-bottom:12px}
+.jobs-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.job-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start;background:#1B1B19;border:1px solid #34332F;border-radius:18px;padding:22px 22px 20px;cursor:pointer;transition:border-color .25s, background .25s}
+.job-row:hover{border-color:#55534D}
+.job-row h3{color:var(--white);font-size:19px}
+.job-row p{font-size:15px;line-height:1.45;margin-top:8px}
+.job-row p span{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-right:6px}
+.job-row .today{color:#CFCBC1}.job-row .today span{color:var(--coral)}
+.job-row .kept{display:none;color:#E2F1FF}.job-row .kept span{color:var(--accent)}
+.jr-bubble{display:none;margin-top:12px;background:var(--white);color:var(--ink);border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:14px;line-height:1.45;max-width:96%}
+.jr-bubble .who{display:block;font-size:12px;font-weight:700;color:#4E7A00;margin-bottom:2px}
+.job-row.on{border-color:var(--accent);background:#18212B}
+.job-row.on .today{display:none}
+.job-row.on .kept{display:block;animation:fadein .35s ease}
+.job-row.on .jr-bubble{display:block;animation:pop .42s cubic-bezier(.2,.9,.25,1.15) both;opacity:0;transform:translateY(8px)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.switch{flex:none;width:52px;height:30px;border-radius:999px;border:2px solid #55534D;background:#2A2A27;position:relative;cursor:pointer;transition:background .25s,border-color .25s;margin-top:2px}
+.switch i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#9A978F;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s}
+.job-row.on .switch{background:var(--accent);border-color:var(--accent)}
+.job-row.on .switch i{transform:translateX(22px);background:var(--ink)}
+.switch:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* trust */
+.trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px}
+.tcard{border:1px solid var(--line);background:var(--white);border-radius:16px;padding:24px}
+.tcard .ic{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--ink);display:grid;place-items:center;margin-bottom:16px;background:var(--accent-soft)}
+.tcard p{font-size:15.5px;color:var(--ink-2);margin-top:8px}
+
+/* faq as chat */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+.faq h2{margin-top:20px}
+.faq-chat{background:var(--chat-bg);border-radius:24px;padding:26px 20px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);background-image:radial-gradient(rgba(20,20,20,.06) 1px,transparent 1px);background-size:16px 16px}
+.faq-chat .q,.faq-chat .a{max-width:84%;padding:11px 14px;font-size:15.5px;line-height:1.48;border-radius:16px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.faq-chat .q{align-self:flex-end;background:var(--bubble-me);border-bottom-right-radius:5px;font-weight:600}
+.faq-chat .a{align-self:flex-start;background:var(--white);border-bottom-left-radius:5px;margin-bottom:8px}
+
+/* final */
+.final{padding:140px 0 120px;text-align:left}
+.final h2{font-size:clamp(46px,8vw,108px);max-width:1000px}
+.final .cta-row{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:44px}
+footer{border-top:1px solid var(--line);padding:34px 0 46px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer .meta{max-width:640px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:980px){
+  .hero .wrap,.how-grid,.story .wrap,.faq .wrap{grid-template-columns:1fr;gap:48px}
+  .sticky{position:static}
+  .pilot-grid{grid-template-columns:1fr 1fr}
+  .pricing{grid-template-columns:1fr 1fr 1fr}
+  .guarantee{grid-column:1 / -1}
+  .ho-grid{display:flex;flex-direction:column;gap:16px}
+  .plate{order:-1}
+  .jobs-list{grid-template-columns:1fr}
+  .plate{position:sticky;top:74px;z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.45);flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;padding:8px 10px 8px 16px;border-radius:999px}
+  .plate .n{display:none}
+  .plate b{font-size:30px}
+  .plate small{margin:0;flex:1;font-size:12.5px;line-height:1.25}
+  .trust-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  :root{--pad:20px}
+  body{font-size:16px}
+  section{padding:84px 0}
+  .hero{padding:36px 0 72px}
+  .hero h1{margin:18px 0 20px}
+  .pilot-grid{grid-template-columns:1fr}
+  .pricing{grid-template-columns:1fr}
+  .handover{padding:84px 0}
+  .plate .btn{padding:9px 14px;font-size:13px}
+  .plate small{font-size:13.5px}
+  .screen{height:560px}
+  .phone{box-shadow:7px 9px 0 var(--accent),7px 9px 0 2px var(--ink)}
+  .final{padding:96px 0 84px}
+  nav .btn-sm{padding:10px 14px;font-size:13px}
+  .faq-chat .q,.faq-chat .a{max-width:92%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .msg{opacity:1;transform:none}
+  .rv{opacity:1;transform:none}
+  .job-row.on .jr-bubble{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  .hl{background-size:100% 100%}
+  .mark::after{transform:skew(-8deg) rotate(-1deg)}
+}
+</style>
+<noscript><style>.rv,.msg{opacity:1;transform:none}.mail-opt{display:none}</style></noscript>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Kept home">Kept<i></i></a>
+    <a class="btn btn-sm" data-wa href="https://calendar.app.google/3GMnsN2zu8FUcKb16">WhatsApp me</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">For people who run a team on WhatsApp</span>
+      <h1>Your team's <span class="hl">chief of staff</span>, <span class="nw">inside WhatsApp.</span></h1>
+      <p class="kicker">It gets things done. And helps you get yours done.</p>
+      <p class="lede">Kept is one more member of your team's WhatsApp group. It follows up on deadlines, answers the same questions and writes the weekly update. You tell it what to do in one private chat.</p>
+      <div class="cta-row">
+        <a class="btn" data-wa href="https://calendar.app.google/3GMnsN2zu8FUcKb16">WhatsApp me <span class="arr">→</span></a>
+        <a class="link" data-book href="https://calendar.app.google/3GMnsN2zu8FUcKb16">Or book a 20-minute call</a>
+      </div>
+      <p class="meta">30-day money-back · Nothing to install · Set up with you, by hand</p>
+    </div>
+
+    <div>
+      <div class="phone" aria-label="Example group chat">
+        <div class="screen">
+          <div class="chat-head">
+            <div class="avatar av-group">DT</div>
+            <div><b>Delivery team</b><small>24 members · Ollie is the team's Kept bot</small></div>
+          </div>
+          <div class="chat-body" id="heroChat">
+            <span class="day">Tuesday</span>
+            <div class="msg"><span class="who bot">Ollie</span>Morning all ☀️ Timesheets are due <b>Thursday 17:00</b>.<br><span class="tally">14 of 20 in</span><br>6 still open. Just reply "done" when yours is in.<time>09:00</time></div>
+            <div class="msg"><span class="who p1">Amit</span>done ✅<time>09:14</time></div>
+            <div class="msg"><span class="who p2">Yael</span>@Ollie is it 17:00 or end of day?<time>10:02</time></div>
+            <div class="msg"><span class="who bot">Ollie</span>17:00, Yael 🙂<time>10:02</time></div>
+            <div class="typing" id="typing"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="handover">
+  <div class="wrap">
+    <div class="ho-head">
+      <div class="rv">
+        <span class="eyebrow">What a chief of staff does</span>
+        <h2>Every team has someone holding it together. Usually it's <span class="you">you.</span></h2>
+        <p class="lede">These are the jobs that keep a team moving. Today they're all on you. Flip each one to see what Kept does instead.</p>
+      </div>
+    </div>
+    <div class="ho-grid">
+    <div class="jobs-list">
+        <div class="job-row" data-i="0">
+          <div class="jr-main">
+            <h3>Deadlines</h3>
+            <p class="today"><span>On you:</span> You post it, count who said "done", post again, then message the last three one by one.</p>
+            <p class="kept"><span>Kept:</span> Posts the deadline, counts the "done" replies and reminds whoever's still open.</p>
+            <div class="jr-bubble"><span class="who bot">Ollie</span>Timesheets are due <b>Thursday 17:00</b> ⏰<br><span class="tally">14 of 20 in</span><br>6 still open. Reply "done" when yours is in.</div>
+          </div>
+          <button class="switch" role="switch" aria-checked="false" aria-label="Hand deadlines to Kept"><i></i></button>
+        </div>
+        <div class="job-row" data-i="1">
+          <div class="jr-main">
+            <h3>Where things stand</h3>
+            <p class="today"><span>On you:</span> Someone asks for status. You don't know until you check with everyone.</p>
+            <p class="kept"><span>Kept:</span> A short roll-up every morning: what's done, what's still open.</p>
+            <div class="jr-bubble"><span class="who bot">Ollie</span>Morning roll-up ☀️<br>Budget files <span class="tally">18/22</span><br>Client deck <span class="tally">3/5</span><br>Training sign-ups <span class="tally">15/24</span></div>
+          </div>
+          <button class="switch" role="switch" aria-checked="false" aria-label="Hand where things stand to Kept"><i></i></button>
+        </div>
+        <div class="job-row" data-i="2">
+          <div class="jr-main">
+            <h3>The same question, again</h3>
+            <p class="today"><span>On you:</span> "When is it due?" for the fifth time, in the middle of your day.</p>
+            <p class="kept"><span>Kept:</span> When someone tags it with a question, it answers in the group.</p>
+            <div class="jr-bubble"><span class="who bot">Ollie</span>@Yael 17:00, Thursday 🙂</div>
+          </div>
+          <button class="switch" role="switch" aria-checked="false" aria-label="Hand repeat questions to Kept"><i></i></button>
+        </div>
+        <div class="job-row" data-i="4">
+          <div class="jr-main">
+            <h3>Decisions</h3>
+            <p class="today"><span>On you:</span> A "what do you all think?" thread that never ends.</p>
+            <p class="kept"><span>Kept:</span> Runs a quick poll and posts the result.</p>
+            <div class="jr-bubble"><span class="who bot">Ollie</span>Poll closed 🗳️ Team lunch: <b>Thursday</b> wins, 11 of 18 votes.</div>
+          </div>
+          <button class="switch" role="switch" aria-checked="false" aria-label="Hand decisions to Kept"><i></i></button>
+        </div>
+        <div class="job-row" data-i="5">
+          <div class="jr-main">
+            <h3>People</h3>
+            <p class="today"><span>On you:</span> Remembering birthdays, welcoming new people, saying goodbye.</p>
+            <p class="kept"><span>Kept:</span> Birthday wishes go out on time. Tell it who's joining, and it posts the welcome.</p>
+            <div class="jr-bubble"><span class="who bot">Ollie</span>🎂 Happy birthday Dana! And welcome to Ido, who joins us today 👋</div>
+          </div>
+          <button class="switch" role="switch" aria-checked="false" aria-label="Hand people to Kept"><i></i></button>
+        </div>
+        <div class="job-row" data-i="7">
+          <div class="jr-main">
+            <h3>The weekly update</h3>
+            <p class="today"><span>On you:</span> You write it on Thursday night. Or nobody does.</p>
+            <p class="kept"><span>Kept:</span> A short summary of the week: what got done, what's still open.</p>
+            <div class="jr-bubble"><span class="who bot">Ollie</span>This week ✅ 4 deadlines met, 2 still open, 1 poll closed. Have a good weekend!</div>
+          </div>
+          <button class="switch" role="switch" aria-checked="false" aria-label="Hand the weekly update to Kept"><i></i></button>
+        </div>
+    </div>
+      <div class="plate rv">
+        <span class="n">On your plate</span>
+        <b id="plateNum" aria-live="polite">6</b>
+        <small id="plateTxt">jobs, on top of your real work</small>
+        <button class="btn btn-sm" id="handAll">Hand it all to Kept <span class="arr">→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how rule">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">How it works</span>
+      <h2>One bot in the group. One private chat for you.</h2>
+    </div>
+    <div class="how-grid">
+      <div class="steps">
+        <div class="step rv"><span class="n">01</span><h3>It joins the group you already have.</h3><p>No new app, no new channel. The bot is one more member of the group your team already reads.</p></div>
+        <div class="step rv"><span class="n">02</span><h3>You give it jobs in private.</h3><p>Write to it like you'd write to an assistant: <q>"Remind everyone timesheets are due Thursday, and on Wednesday name who's still missing."</q> It sets up the reminders and the roll-up, and turns them on when you say yes. In the first month I check every new job myself.</p></div>
+        <div class="step rv"><span class="n">03</span><h3>It does the rounds.</h3><p>It counts the "done" replies, posts who's still open, and answers when someone tags it with a question.</p></div>
+        <div class="step rv"><span class="n">04</span><h3>And whatever else your group needs.</h3><p>Birthdays, welcomes, a morning digest, a poll, a weekly summary. If a chief of staff would do it, ask. Most of it works from day one, and anything new we set up together.</p></div>
+      </div>
+      <div class="sticky rv">
+        <div class="phone" aria-label="Example private control chat">
+          <div class="screen" style="height:580px">
+            <div class="chat-head">
+              <div class="avatar av-bot">O</div>
+              <div><b>Ollie</b><small>Your private chat</small></div>
+            </div>
+            <div class="chat-body">
+              <span class="day">Sunday</span>
+              <div class="msg me show">Timesheets are due Thursday 17:00. Remind everyone, and on Wednesday name who's still missing.<time>20:41</time></div>
+              <div class="msg show"><span class="who bot">Ollie</span>Got it. Reminder Monday 09:00, a roll-up every morning, and on Wednesday I'll name who's still open. Turn it on?<time>20:41</time></div>
+              <div class="msg me show">Yes. Also, Dana's birthday is Tuesday.<time>20:43</time></div>
+              <div class="msg show"><span class="who bot">Ollie</span>Noted 🎂 I'll post wishes in the group Tuesday morning.<time>20:43</time></div>
+            </div>
+          </div>
+        </div>
+        <p class="caption">Your private chat with your team's bot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="story">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Why a chief of staff</span>
+      <h2>The CEO has a chief of staff. Your team should too.</h2>
+    </div>
+    <div class="letter rv">
+      <p>A good chief of staff doesn't do your job. <strong>They make sure everything around it gets done:</strong> the follow-ups, the deadlines, the small asks, the update nobody wrote.</p>
+      <p>Most team leads don't have one. They have a WhatsApp group, and they are its chief of staff, on top of their real work.</p>
+      <p>Kept takes that seat. It sits in your group, knows your people and your tone, and keeps things moving every day. You lead. Your team does the work that matters. The rest gets done.</p>
+      <p>It's built for any team that runs on WhatsApp: a delivery team, a project group, a branch, a whole department. Each group gets its own bot, set up with you.</p>
+      <div class="sig">
+        <div class="avatar">H</div>
+        <div><b>Hadar</b><small>I set up every Kept myself, with you.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pilot">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">How we start</span>
+      <h2>Start on one real deadline.</h2>
+      <p class="lede">One group, one deadline you actually care about, thirty days to see it work. If it hasn't helped by day 30, you get the month back.</p>
+    </div>
+    <div class="pilot-grid">
+      <div class="pcard rv"><span class="n">01 · Day 0</span><h3>A quick chat</h3><p>On WhatsApp or a 20-minute call: tell me about your group and one deadline coming up. If it isn't a fit, I'll tell you. Live in days, in time for the deadline you pick.</p></div>
+      <div class="pcard rv"><span class="n">02 · Setup</span><h3>A small setup chat</h3><p>A WhatsApp group with you, me and the bot. We set the people, the tone and the rules, and run a test round before your team sees anything.</p></div>
+      <div class="pcard rv"><span class="n">03 · Live</span><h3>It joins your group</h3><p>Its first message tells everyone what it does and what it keeps track of.</p></div>
+      <div class="pcard rv"><span class="n">04 · Day 30</span><h3>We look at the month</h3><p>Did the deadline land? Keep going, or get your month back. I remove the bot and delete the group's data from its install.</p></div>
+    </div>
+    <div class="pricing rv" id="price">
+      <div class="tier main"><span class="n">First group</span><b>$330</b><small>a month, setup included</small></div>
+      <div class="tier"><span class="n">Groups 2 to 5</span><b>$230</b><small>a month, each</small></div>
+      <div class="tier"><span class="n">From group 6</span><b>$200</b><small>a month, each</small></div>
+      <div class="guarantee"><b>30-day money-back.</b><p>If it hasn't helped by day 30, I refund the first month. No people limit, no message cap.</p><a class="btn btn-sm" data-wa href="https://calendar.app.google/3GMnsN2zu8FUcKb16">WhatsApp me <span class="arr">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Your group, your rules</span>
+      <h2>Built for groups that matter.</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="tcard rv"><div class="ic" aria-hidden="true">?</div><h3>What it reads, and where it's kept</h3><p>It reads the group's messages, like any member, and keeps its notes on your organization's own install. To start, pick a team group, not a group with client matters.</p></div>
+      <div class="tcard rv"><div class="ic" aria-hidden="true">#</div><h3>A number just for your organization</h3><p>Each organization gets its own WhatsApp number and its own install. Never shared with another organization.</p></div>
+      <div class="tcard rv"><div class="ic" aria-hidden="true">!</div><h3>Everyone knows it's there</h3><p>Its first message in the group says what it does and what it keeps track of.</p></div>
+      <div class="tcard rv"><div class="ic" aria-hidden="true">×</div><h3>Stop whenever you want</h3><p>Tell me, and I remove the bot and delete the group's data from its install.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq rule">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Questions</span>
+      <h2>The ones people ask first.</h2>
+    </div>
+    <div class="faq-chat rv">
+      <div class="q">Does my team need to install anything?</div>
+      <div class="a">No. It's a WhatsApp contact in your group, like any other member.</div>
+      <div class="q">Will it flood the group?</div>
+      <div class="a">It posts what you set up, usually a reminder and a short roll-up, and answers when someone tags it. Want less? Tell it in your private chat.</div>
+      <div class="q">Does it call out late people in front of everyone?</div>
+      <div class="a">Only if you ask it to. By default it posts the count. It names people only when you tell it to.</div>
+      <div class="q">Which languages does it speak?</div>
+      <div class="a">Hebrew, English or any language your group uses.</div>
+      <div class="q">Can we give it our own name?</div>
+      <div class="a">Yes. You name your bot and set its tone. In the examples here it's Ollie. Yours can be anything.</div>
+      <div class="q">What does it cost?</div>
+      <div class="a">$330 a month for your first group, setup included, and less for each extra group. If it hasn't helped by day 30, I refund the first month.</div>
+      <div class="q">What if we want to stop?</div>
+      <div class="a">Tell me. I remove the bot and delete your group's data from its install.</div>
+    </div>
+  </div>
+</section>
+
+<section class="final rule">
+  <div class="wrap rv">
+    <span class="eyebrow">Your move</span>
+    <h2 style="margin-top:22px">You lead. Kept gets it <span class="mark">done.</span></h2>
+    <div class="cta-row">
+      <a class="btn" data-wa href="https://calendar.app.google/3GMnsN2zu8FUcKb16">WhatsApp me <span class="arr">→</span></a>
+      <a class="link" data-book href="https://calendar.app.google/3GMnsN2zu8FUcKb16">Or book a 20-minute call</a>
+    </div>
+    <p class="meta" style="margin-top:22px">It comes straight to me, not to a sales team. <span class="mail-opt">Prefer email? <a data-mail href="#" style="color:inherit">Write to me</a>.</span> · Hadar</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" style="font-size:22px">Kept<i></i></a>
+    <p class="meta">A chief of staff for your team's WhatsApp group. WhatsApp is a trademark of Meta Platforms, Inc. Kept is not affiliated with Meta. © 2026</p>
+  </div>
+</footer>
+
+<script>
+/* ============ CONFIG ============ */
+const WA_PARTS    = ["972", "52", "636", "5534"];
+const WA_TEXT     = "Hi Hadar, I saw Kept and I'd like to hear more.";
+const BOOKING_URL = "https://calendar.app.google/3GMnsN2zu8FUcKb16";
+const EMAIL       = ["hadarbassa", "+kept", "@", "gmail.com"].join("");   // joined in the browser, not whole in the source
+const MAIL_SUBJECT = "Kept for my team";
+const MAIL_BODY = "Hi Hadar,\n\nI saw Kept and I'd like to hear more.\n\n";
+/* ================================ */
+
+const mailHref = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(MAIL_SUBJECT) + "&body=" + encodeURIComponent(MAIL_BODY);
+document.querySelectorAll("[data-book]").forEach(a => { if (!BOOKING_URL) { a.remove(); return; } a.href = BOOKING_URL; a.target = "_blank"; a.rel = "noopener"; });
+// Hide any contact control whose value is empty, instead of showing a dead link.
+if (!EMAIL) document.querySelectorAll(".mail-opt").forEach(el => el.remove());
+else document.querySelectorAll("[data-mail]").forEach(a => { a.href = mailHref; });
+const waDigits = WA_PARTS.join("").replace(/\D/g, "");
+// With no WhatsApp number, the WhatsApp buttons fall back to the booking page.
+const waHref = waDigits ? "https://wa.me/" + waDigits + "?text=" + encodeURIComponent(WA_TEXT) : BOOKING_URL;
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = waHref; a.target = "_blank"; a.rel = "noopener"; });
+
+// Hero chat: messages arrive one by one (visible work), with a typing dot before each bot reply.
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const msgs = [...document.querySelectorAll("#heroChat .msg")];
+const typing = document.getElementById("typing");
+if (reduce) { msgs.forEach(m => m.classList.add("show")); }
+else {
+  let t = 500;
+  msgs.forEach((m, i) => {
+    const isBot = m.querySelector(".who.bot");
+    if (isBot && i > 0) {
+      setTimeout(() => { m.parentNode.insertBefore(typing, m); typing.classList.add("on"); }, t);
+      t += 900;
+    }
+    setTimeout(() => { typing.classList.remove("on"); m.classList.add("show"); }, t);
+    t += isBot ? 1100 : 800;
+  });
+}
+
+
+// Hand-over toggles: flip a job from "on you" to Kept; count what's left on your plate.
+const rowsEl=[...document.querySelectorAll(".job-row")];
+const plate=document.querySelector(".plate"), plateNum=document.getElementById("plateNum"), plateTxt=document.getElementById("plateTxt"), handAll=document.getElementById("handAll");
+function refresh(){ const left=rowsEl.filter(r=>!r.classList.contains("on")).length;
+  plateNum.textContent=left; plate.classList.toggle("zero",left===0);
+  plateTxt.textContent = left===0 ? "Kept has it. You lead." : (left===1 ? "job, on top of your real work" : "jobs, on top of your real work");
+  handAll.innerHTML = left===0 ? 'WhatsApp me <span class="arr">→</span>' : 'Hand it all to Kept <span class="arr">→</span>'; }
+function setRow(r,on){ r.classList.toggle("on",on); r.querySelector(".switch").setAttribute("aria-checked",on); }
+rowsEl.forEach(r=>r.addEventListener("click",()=>{ setRow(r,!r.classList.contains("on")); refresh(); }));
+handAll.addEventListener("click",()=>{ const allOn=rowsEl.every(r=>r.classList.contains("on"));
+  if (allOn) { window.open(waHref,"_blank","noopener"); return; }
+  rowsEl.forEach((r,i)=>setTimeout(()=>{ setRow(r,!allOn); refresh(); }, reduce?0:i*140)); });
+// Show the idea once: the first job flips by itself when the section comes into view.
+const hasIO = "IntersectionObserver" in window;
+const hoIO = hasIO && new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ setTimeout(()=>{ if(!rowsEl.some(r=>r.classList.contains("on"))){ setRow(rowsEl[0],true); refresh(); } }, 900); hoIO.disconnect(); } }),{threshold:.35});
+refresh();
+if (hoIO) hoIO.observe(document.querySelector(".jobs-list"));
+
+// Scroll reveals
+const io = hasIO && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+if (io) document.querySelectorAll(".rv").forEach(el => io.observe(el));
+else document.querySelectorAll(".rv").forEach(el => el.classList.add("in"));
+</script>
+</body>
+</html>
