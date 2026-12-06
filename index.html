@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kept. Your team's chief of staff, inside WhatsApp.</title>
-<meta name="description" content="Kept is a chief of staff that lives in your team's WhatsApp group. It keeps every project moving and everyone on track.">
+<meta name="description" content="Kept is a chief of staff that lives in your team's WhatsApp group. It follows through, posts just the right amount, and gets your team talking.">
 <meta property="og:title" content="Kept. Your team's chief of staff, inside WhatsApp.">
-<meta property="og:description" content="It keeps every project moving and everyone on track, right in the WhatsApp group your team already uses.">
+<meta property="og:description" content="It follows through, posts just the right amount, and gets your team talking. Right in the WhatsApp group your team already uses.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hadarbas.github.io/kept/">
 <meta property="og:image" content="https://hadarbas.github.io/kept/og.png">
@@ -265,6 +265,17 @@ footer .meta{max-width:640px}
   .tstrip li{align-items:flex-start;font-size:14px}
   .promise{grid-template-columns:1fr;padding:28px 22px;gap:22px}
 }
+/* customer quote */
+.quote{padding:84px 0 88px}
+.quote figure{margin:0 auto;max-width:900px;text-align:center}
+.quote .qm{display:block;font:800 120px/0.6 var(--display);color:var(--accent);-webkit-text-stroke:2px var(--ink);height:56px}
+.quote blockquote{margin:0;text-wrap:balance;font:800 clamp(28px,3.6vw,44px)/1.12 var(--display);letter-spacing:-.03em}
+.quote blockquote span{display:block}
+.quote figcaption{margin-top:28px;display:inline-flex;align-items:center;gap:14px;text-align:left}
+.quote figcaption i{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--accent);border:2px solid var(--ink);font:800 16px/1 var(--display);font-style:normal}
+.quote figcaption b{display:block;font:700 17px/1.2 var(--sans)}
+.quote figcaption small{display:block;font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:760px){.quote{padding:56px 0 60px}.quote .qm{font-size:90px;height:42px}}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .msg{opacity:1;transform:none}
@@ -291,8 +302,8 @@ footer .meta{max-width:640px}
     <div>
       <span class="eyebrow">For people who run a team on WhatsApp</span>
       <h1>Your team's <span class="hl">chief of staff</span>, <span class="nw">inside WhatsApp.</span></h1>
-      <p class="kicker">It keeps every project moving and everyone on track. <span class="nw">So you can lead.</span></p>
-      <p class="lede">Kept is one more member of your team's WhatsApp group. It follows up on tasks and deadlines, tracks who's done and who's still open, answers the same questions and writes the weekly update. You tell it what to do in one private chat.</p>
+      <p class="kicker">It follows through, posts just the right amount, and <span class="nw">gets your team talking.</span></p>
+      <p class="lede">Kept is one more member of your team's WhatsApp group. It keeps tasks and deadlines moving, tracks who's done and who's still open, answers the same questions and writes the weekly update. You tell it what to do in one private chat.</p>
       <div class="cta-row">
         <a class="btn" data-wa href="https://calendar.app.google/3GMnsN2zu8FUcKb16">WhatsApp me <span class="arr">→</span></a>
         <a class="link" data-book href="https://calendar.app.google/3GMnsN2zu8FUcKb16">Or book a 20-minute call</a>
@@ -321,6 +332,16 @@ footer .meta{max-width:640px}
   </div>
 </header>
 <div class="tstrip" aria-label="Your data"><div class="wrap"><span class="lab"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="9" width="13" height="9" rx="2.5" fill="currentColor"/><path d="M6.5 9V6.5a3.5 3.5 0 017 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg> Your data</span><ul><li><svg class="ck" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.3l2.6 2.6L14 7.6"/></svg>Reads only the groups you add it to</li><li><svg class="ck" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.3l2.6 2.6L14 7.6"/></svg>Kept apart from other organizations</li><li><svg class="ck" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.3l2.6 2.6L14 7.6"/></svg>Never sold</li><li><svg class="ck" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.3l2.6 2.6L14 7.6"/></svg>The group is told it's there</li></ul></div></div>
+
+<section class="quote">
+  <div class="wrap">
+    <figure class="rv">
+      <span class="qm" aria-hidden="true">&ldquo;</span>
+      <blockquote><span>A trusted PA. Reliable and responsible.</span><span>Light, in just the right dose.</span><span>Easy to run and to steer.</span><span>And it gets the group engaged.</span></blockquote>
+      <figcaption><i aria-hidden="true">TN</i><span><b>Tal Naor</b><small>Hi-tech cluster lead, PwC</small></span></figcaption>
+    </figure>
+  </div>
+</section>
 
 
 <section class="handover">
@@ -496,7 +517,7 @@ footer .meta{max-width:640px}
       <div class="q">Does my team need a new app?</div>
       <div class="a">No. It's a WhatsApp contact in your group, like any other member.</div>
       <div class="q">Will it flood the group?</div>
-      <div class="a">It posts what you set up, usually a reminder and a short roll-up, and answers when someone tags it. Want less? Tell it in your private chat.</div>
+      <div class="a">No. Light by design. It posts what you set up, usually a reminder and a short roll-up, and answers when someone tags it. Want less? Tell it in your private chat.</div>
       <div class="q">Does it call out late people in front of everyone?</div>
       <div class="a">Your call. It can name who's still open, or post just the count. Tell it which in your private chat.</div>
       <div class="q">Which languages does it speak?</div>
