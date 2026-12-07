@@ -276,6 +276,15 @@ footer .meta{max-width:640px}
 .quote figcaption b{display:block;font:700 17px/1.2 var(--sans)}
 .quote figcaption small{display:block;font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:760px){.quote{padding:56px 0 60px}.quote .qm{font-size:90px;height:42px}}
+/* currency toggle */
+.cur{margin-top:28px;display:flex;width:fit-content;border:2px solid var(--ink);border-radius:999px;background:var(--white);padding:3px;gap:2px}
+.cur button{font:600 14px/1 var(--sans);border:0;background:transparent;color:var(--ink);padding:11px 16px;border-radius:999px;cursor:pointer}
+.cur button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.cur button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cur + .pricing{margin-top:14px}
+[data-usd]{display:none}
+html[data-cur="usd"] [data-usd]{display:inline}
+html[data-cur="usd"] [data-ils]{display:none}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .msg{opacity:1;transform:none}
@@ -286,7 +295,7 @@ footer .meta{max-width:640px}
   .mark::after{transform:skew(-8deg) rotate(-1deg)}
 }
 </style>
-<noscript><style>.rv,.msg{opacity:1;transform:none}.mail-opt{display:none}</style></noscript>
+<noscript><style>.rv,.msg{opacity:1;transform:none}.mail-opt{display:none}.cur{display:none}</style></noscript>
 </head>
 <body>
 
@@ -488,10 +497,11 @@ footer .meta{max-width:640px}
       <div class="pcard rv"><span class="n">03 · Live</span><h3>It joins your group</h3><p>Its first message tells everyone what it does and what it keeps track of.</p></div>
       <div class="pcard rv"><span class="n">04 · Day 30</span><h3>We look at the month</h3><p>Did the deadline land? Keep going, or get your month back. If you stop, I remove the bot and delete your group's data.</p></div>
     </div>
+    <div class="cur" role="group" aria-label="Show prices in"><button type="button" data-cur="ils" aria-pressed="true">₪ ILS</button><button type="button" data-cur="usd" aria-pressed="false">$ USD</button></div>
     <div class="pricing rv" id="price">
-      <div class="tier main"><span class="n">First group</span><b>$330</b><small>a month, setup included</small></div>
-      <div class="tier"><span class="n">Groups 2 to 5</span><b>$230</b><small>a month, each</small></div>
-      <div class="tier"><span class="n">From group 6</span><b>$200</b><small>a month, each</small></div>
+      <div class="tier main"><span class="n">First group</span><b><span data-ils>₪1,000</span><span data-usd>$330</span></b><small>a month, setup included</small></div>
+      <div class="tier"><span class="n">Groups 2 to 5</span><b><span data-ils>₪690</span><span data-usd>$230</span></b><small>a month, each</small></div>
+      <div class="tier"><span class="n">From group 6</span><b><span data-ils>₪590</span><span data-usd>$200</span></b><small>a month, each</small></div>
       <div class="guarantee"><b>30-day money-back.</b><p>If it hasn't helped by day 30, I refund the first month. No people limit, no message cap.</p><a class="btn btn-sm" data-wa href="https://calendar.app.google/3GMnsN2zu8FUcKb16">WhatsApp me <span class="arr">→</span></a></div>
     </div>
   </div>
@@ -525,7 +535,7 @@ footer .meta{max-width:640px}
       <div class="q">Can we give it our own name?</div>
       <div class="a">Yes. You name your bot and set its tone. In the examples here it's Ollie. Yours can be anything.</div>
       <div class="q">What does it cost?</div>
-      <div class="a">$330 a month for your first group, setup included, and less for each extra group. If it hasn't helped by day 30, I refund the first month.</div>
+      <div class="a"><span data-ils>₪1,000</span><span data-usd>$330</span> a month for your first group, setup included, and less for each extra group. If it hasn't helped by day 30, I refund the first month.</div>
       <div class="q">What if we want to stop?</div>
       <div class="a">Remove it from the group and it stops. Or tell me, and I switch it off and delete your group's data.</div>
     </div>
@@ -612,6 +622,13 @@ if (hoIO) hoIO.observe(document.querySelector(".jobs-list"));
 const io = hasIO && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
 if (io) document.querySelectorAll(".rv").forEach(el => io.observe(el));
 else document.querySelectorAll(".rv").forEach(el => el.classList.add("in"));
+
+// currency toggle (ILS default; no JS = ILS)
+document.querySelectorAll(".cur button").forEach(b => b.addEventListener("click", () => {
+  const c = b.dataset.cur;
+  if (c === "usd") document.documentElement.dataset.cur = "usd"; else delete document.documentElement.dataset.cur;
+  document.querySelectorAll(".cur button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.cur === c)));
+}));
 </script>
 </body>
 </html>
